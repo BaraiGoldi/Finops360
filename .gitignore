@@ -1,0 +1,46 @@
+# SSH keys and certificates
+.ssh/
+id_ed25519*
+id_rsa*
+github_ed25519*
+finops360_ed25519*
+*.pem
+*.key
+*.pfx
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.yml
+secrets.yaml
+kubeconfig
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Java and Maven
+target/
+*.class
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
