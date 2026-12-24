@@ -1,0 +1,36 @@
+## INC-005: Health-Check Endpoint and Application Content Mismatch
+
+### Incident Type
+Actual implementation issue encountered during the FinOps360 development lab.
+
+### Symptoms
+- Nginx service was active.
+- HTTP 200 was initially returned with the default Nginx welcome page.
+- Health-check script returned critical exit code 2.
+- After disabling the default website, requests to port 80 failed with connection refused.
+
+### Root Cause
+- Both default and custom Nginx websites were enabled.
+- FinOps360 was listening on 127.0.0.1:8080, while the health-check script targeted port 80.
+- The expected HTML title differed from the deployed application's actual title.
+
+### Resolution
+- Disabled the default Nginx website.
+- Identified the actual listening port using ss.
+- Verified the application using curl.
+- Corrected the health-check endpoint and expected content marker through environment variable overrides.
+- Validated successful HTTP response and application content.
+- Confirmed health-check exit code 0.
+
+### Preventive Measures
+- Maintain consistent application and monitoring configurations.
+- Document application ports and listening addresses.
+- Validate application content instead of relying only on HTTP status codes.
+- Perform post-deployment smoke tests.
+- Execute monitoring scripts using least-privilege accounts.
+
+### Recovery Time
+Not formally measured.
+
+### Lessons Learned
+A running service and HTTP 200 response do not necessarily indicate that the intended application is healthy.
